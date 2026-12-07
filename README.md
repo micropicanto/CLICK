@@ -1,20 +1,55 @@
 # CLICK Cyber Fraud Detection & Prevention Exhibition
 
-## Project purpose
-An offline educational exhibition for MEA Engineering College on phishing detection, QR-code safety, UPI fraud and fake payment identification.
+An educational cyber-fraud awareness exhibition for MEA Engineering College covering phishing, QR-code safety, UPI fraud, fake-payment messages and cybercrime reporting.
+
+## Live website
+
+The latest version is hosted on Render:
+
+**https://click-j5xn.onrender.com**
+
+The hosted version generates QR codes that point back to the deployed site.
+
+## Latest updates
+
+- Added `CLICK_Exhibition_Slideshow_Final.pptx`, the final exhibition presentation.
+- Added presentation-ready QR images for the live website and safe/training demonstration pages.
+- Added live-site QR support for the hosted Render deployment.
+- Updated the exhibition setup with hosted and local access paths.
 
 ## Features
-- Three interactive exhibition stations
-- Safe fictional phishing and QR training simulations
-- UPI PIN and fake-payment demonstrations
-- Junior volunteer timer and scripts
-- Reporting guidance
-- Local QR, poster, card and PDF generation
+
+- Interactive phishing detection and training
+- Safe QR security demonstrations
+- UPI PIN and fake-payment training
+- Junior volunteer scripts and timer
+- Cybercrime reporting guidance
+- Automatic QR, poster, card and PDF generation
+- Exhibition-safe simulations that collect no real credentials or payment data
 
 ## Technology
-Python 3.11+, Flask, SQLite, HTML5, CSS3, vanilla JavaScript, ReportLab, Pillow and qrcode.
 
-## Windows installation
+Python 3.11+, Flask, Gunicorn, SQLite, HTML5, CSS3, vanilla JavaScript, ReportLab, Pillow and qrcode.
+
+## Public Render deployment
+
+Render uses the repository's `Procfile`:
+
+```text
+web: gunicorn app:app
+```
+
+Recommended Render settings:
+
+- **Runtime:** Python
+- **Build command:** `pip install -r requirements.txt`
+- **Start command:** `gunicorn app:app`
+- **Environment variable:** `CLICK_SECRET_KEY=<a strong private secret>`
+
+Render provides the required `PORT` environment variable automatically. The application also supports SQLite with the local `data/click.db` database.
+
+## Local Windows installation
+
 ```powershell
 python -m venv venv
 venv\Scripts\activate
@@ -22,31 +57,56 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Open http://127.0.0.1:5000
+Open **http://127.0.0.1:5000** locally.
 
-## Generate materials
-Open `/materials` and select **GENERATE ALL MATERIALS**, or run:
+## Running with Gunicorn
+
+```powershell
+gunicorn app:app
+```
+
+## Generate exhibition materials
+
+Open `/materials` on the live or local site and select **GENERATE ALL MATERIALS**, or run:
+
 ```powershell
 python -c "from tools.generate_all import generate_all; print('\n'.join(generate_all()))"
 ```
 
 ## Print materials
-Open generated PNG or PDF files in the Windows print viewer. Generated PDFs and posters are in `generated/pdf` and `generated/posters`.
 
-## Pages
-`/`, `/phishing`, `/phishing-training`, `/qr-security`, `/qr-demo/safe`, `/qr-demo/training`, `/upi`, `/training`, `/report`, `/materials`
+Generated PDFs are stored in `generated/pdf`, posters in `generated/posters`, payment cards in `generated/cards`, and QR images in `generated/qr`. The final slideshow is available at `CLICK_Exhibition_Slideshow_Final.pptx`.
+
+## Website pages
+
+| Page | Purpose |
+| --- | --- |
+| `/` | Exhibition home |
+| `/phishing` | Phishing detection examples |
+| `/phishing-training` | Phishing training |
+| `/qr-security` | QR safety station |
+| `/qr-demo/safe` | Safe QR demonstration |
+| `/qr-demo/training` | Training QR page |
+| `/upi` | UPI PIN and fake-payment training |
+| `/training` | Volunteer timer and scripts |
+| `/report` | Reporting and help |
+| `/materials` | Generate exhibition materials |
 
 ## Exhibition setup
-1. Use a laptop with Python and the virtual environment installed.
-2. Start the app and open the local URL.
+
+1. Open the [live Render site](https://click-j5xn.onrender.com) or start the app locally.
+2. Generate and test all materials before the event.
 3. Put the browser in full-screen or kiosk view.
-4. Generate and test all materials before the event.
-5. Keep this app off public networks.
+4. Use fictional examples only; do not enter real OTPs or PINs.
+5. Show the official reporting guidance for real incidents.
 
 ## Safety
-The app does not transmit credentials, OTPs, PINs or banking data and does not perform transactions.
+
+The app does not transmit or store credentials, OTPs, PINs or banking data and does not perform transactions. It is for educational simulation and awareness only.
 
 ## Troubleshooting
+
 - If a module is missing, activate the virtual environment and run `pip install -r requirements.txt`.
 - If a QR or PDF is missing, open `/materials` and generate all materials.
-- If port 5000 is busy, stop the existing process or change the port in `app.py`.
+- If port 5000 is busy, stop the existing process or change `PORT` before starting `app.py`.
+- Render should be set to run `gunicorn app:app`; do not use Flask's debug server for hosted deployment.
