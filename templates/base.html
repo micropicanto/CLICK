@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or 'CLICK Cyber Fraud Detection & Prevention' }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/modules.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/print.css') }}" media="print">
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="CLICK home">
+      <strong>CLICK</strong>
+      <span>Cyber Fraud Detection &amp; Prevention</span>
+    </a>
+    <div class="college">MEA ENGINEERING COLLEGE</div>
+  </header>
+  <div class="stop-think">STOP <b>•</b> THINK <b>•</b> VERIFY</div>
+  <main>
+    {% if simple_404 %}
+      <section class="panel"><h1>PAGE NOT FOUND</h1><p>{{ page_content }}</p><a class="button primary" href="/">RETURN HOME</a></section>
+    {% elif report_page %}
+      {% include '_report.html' %}
+    {% elif qr_demo == 'safe' %}
+      <section class="demo-page safe">
+        <span class="tag safe-tag">SAFE TRAINING PAGE</span>
+        <h1>MEA CLICK Exhibition Information</h1>
+        <p>You have reached a local, fictional exhibition information page. It performs no transaction or data collection.</p>
+      </section>
+    {% elif qr_demo == 'training' %}
+      <section class="demo-page caution">
+        <span class="tag caution-tag">TRAINING QR</span>
+        <h1>You scanned a demonstration QR code.</h1>
+        <p>Always check what a QR code leads to before continuing.</p>
+        <div class="big-rule">QR DESTINATION CHECK</div>
+      </section>
+    {% else %}
+      {% block content %}{% endblock %}
+    {% endif %}
+  </main>
+  <footer>
+    <div><strong>EDUCATIONAL DEMONSTRATION</strong></div>
+    <div>NO REAL BANKING DATA <b>•</b> NO REAL CREDENTIALS</div>
+  </footer>
+</body>
+</html>

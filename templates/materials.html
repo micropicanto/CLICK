@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="module-header"><p>MATERIAL GENERATOR</p><h1>GENERATE EXHIBITION MATERIALS</h1></section>
+<section class="material-actions">
+  <button class="button primary" id="generate-all">GENERATE ALL MATERIALS</button>
+</section>
+<div class="feedback hidden" id="generation-status" aria-live="polite"></div>
+<section class="generation-list">
+  <article><h2>PDF MANUAL</h2><p>CLICK_Cyber_Fraud_Exhibition_Manual.pdf</p></article>
+  <article><h2>POSTERS</h2><p>A4 and A3 sizes for all 8 poster designs.</p></article>
+  <article><h2>PHISHING CARDS</h2><p>10 printable cards and a separate answer sheet.</p></article>
+  <article><h2>QR CODES</h2><p>Safe and training QR codes.</p></article>
+  <article><h2>FAKE PAYMENT SCREENSHOTS</h2><p>6 locally generated training examples.</p></article>
+  <article><h2>JUNIOR SCRIPT CARDS</h2><p>One card for each exhibition station.</p></article>
+  <article><h2>VISITOR HANDOUT</h2><p>Quick safety rules and reporting details.</p></article>
+</section>
+<script>
+document.getElementById("generate-all").addEventListener("click", async () => {
+  const status = document.getElementById("generation-status");
+  status.className = "feedback";
+  status.textContent = "Generating local exhibition materials...";
+  const response = await fetch("/api/generate-materials", {method:"POST"});
+  const data = await response.json();
+  if (data.success) {
+    status.innerHTML = "<strong>GENERATION COMPLETE</strong><p>" + data.files.length + " files generated.</p>";
+  } else {
+    status.innerHTML = "<strong>GENERATION FAILED</strong><p>" + (data.error || "Unknown error") + "</p>";
+  }
+});
+</script>
+{% endblock %}

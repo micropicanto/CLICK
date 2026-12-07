@@ -1,0 +1,4 @@
+[
+  {"name":"Safe local exhibition page","destination":"http://127.0.0.1:5000/qr-demo/safe","safe":true},
+  {"name":"Training QR","destination":"http://127.0.0.1:5000/qr-demo/training","safe":false}
+]

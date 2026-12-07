@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="module-header">
+  <p>STATION 3</p><h1>UPI FRAUD + FAKE PAYMENT</h1>
+</section>
+<section class="demo-tabs" aria-label="UPI demonstrations">
+  <button class="tab active" data-tab="payment-request">PAYMENT REQUEST</button>
+  <button class="tab" data-tab="pin-scam">UPI PIN SCAM</button>
+  <button class="tab" data-tab="screenshot">FAKE PAYMENT SCREENSHOT</button>
+</section>
+<section class="tab-panel active" id="payment-request">
+  <h2>PAYMENT REQUEST</h2><div class="payment-card"><small>AMOUNT</small><strong>₹5,000</strong><p>From: Demo User</p>
+  <div class="choice-row"><button class="button danger-choice" id="approve-request">APPROVE</button><button class="button safe-choice" id="decline-request">DECLINE</button></div></div>
+  <div class="feedback hidden" id="payment-result"><strong>TRAINING SIMULATION</strong><p>This was only a demonstration. Approving a payment request can authorize money to leave your account.</p><h3>PAYMENT REQUEST ≠ MONEY RECEIVED</h3></div>
+</section>
+<section class="tab-panel" id="pin-scam">
+  <h2>Fictional conversation</h2><blockquote>“Give me your UPI PIN. I am sending you money.”</blockquote>
+  <div class="choice-row"><button class="button safe-choice" data-pin-answer="safe">SAFE</button><button class="button danger-choice" data-pin-answer="scam">SCAM</button></div>
+  <div class="feedback hidden" id="pin-result"><strong>CORRECT: SCAM</strong><p>Your UPI PIN is used to authorize payments. Never share it.</p><h3>PIN = PAY</h3></div>
+</section>
+<section class="tab-panel" id="screenshot">
+  <h2>Fictional marketplace</h2><p><strong>SELLER:</strong> Phone for ₹25,000</p><p><strong>BUYER:</strong> “I have paid.”</p>
+  <div class="screenshot-grid" id="screenshot-grid" data-examples='{{ examples | tojson }}'></div>
+  <div class="choice-row"><button class="button danger-choice" data-release="release">RELEASE PRODUCT</button><button class="button safe-choice" data-release="verify">VERIFY PAYMENT FIRST</button></div>
+  <div class="feedback hidden" id="screenshot-result"></div>
+</section>
+<script src="{{ url_for('static', filename='js/upi.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,8 @@
+[
+  {"id":1,"amount":"₹25,000","status":"Payment successful","timestamp":"10:15 AM","reference":"TXN-DEMO-001","safe":false,"checks":["Missing bank verification","Amount visually altered","Suspicious status"],"message":"Buyer shows a payment screenshot"},
+  {"id":2,"amount":"₹1,250","status":"Payment successful","timestamp":"09:42 AM","reference":"TXN-DEMO-002","safe":true,"checks":["Clear amount","Complete reference","Consistent format"],"message":"Training example: formatted screenshot"},
+  {"id":3,"amount":"₹8,500","status":"Completed","timestamp":"Yesterday","reference":"","safe":false,"checks":["Missing reference ID","Incorrect timestamp","Missing information"],"message":"Buyer shows an incomplete screenshot"},
+  {"id":4,"amount":"₹15,000","status":"SUCCESS","timestamp":"12:30 PM","reference":"TXN-DEMO-004","safe":true,"checks":["Clear amount","Reference present","Consistent status"],"message":"Training example: readable and complete"},
+  {"id":5,"amount":"₹99,999","status":"Pending","timestamp":"10:12 PM","reference":"RANDOM-5","safe":false,"checks":["Suspicious status","Inconsistent font","Visually altered amount"],"message":"Buyer shows a pending payment as successful"},
+  {"id":6,"amount":"₹3,200","status":"Payment successful","timestamp":"Not shown","reference":"TXN-DEMO-006","safe":false,"checks":["Missing timestamp","Missing transaction information","Suspicious status"],"message":"Buyer shows a screenshot with missing details"}
+]

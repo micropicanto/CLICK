@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>CLICK</h1>
+  <h2>Cyber Fraud Detection &amp; Prevention</h2>
+  <p>MEA ENGINEERING COLLEGE</p>
+</section>
+<section class="intro" aria-labelledby="learn-title">
+  <h2 id="learn-title">Learn how common cyber fraud works — and how to stop it.</h2>
+</section>
+<section class="station-grid">
+  <article class="station-card">
+    <span class="station-number">1</span><h2>PHISHING DETECTION</h2>
+    <p>Can you spot the fake message?</p><a class="button primary" href="/phishing">START DEMO</a>
+  </article>
+  <article class="station-card">
+    <span class="station-number">2</span><h2>QR CODE SECURITY</h2>
+    <p>Can you identify a risky QR destination?</p><a class="button primary" href="/qr-security">START DEMO</a>
+  </article>
+  <article class="station-card">
+    <span class="station-number">3</span><h2>UPI FRAUD + FAKE PAYMENT</h2>
+    <p>Did you actually receive the money?</p><a class="button primary" href="/upi">START DEMO</a>
+  </article>
+</section>
+<nav class="quick-actions" aria-label="Exhibition actions">
+  <a href="/training" class="button">TRAINING MODE</a>
+  <a href="/materials" class="button">GENERATE MATERIALS</a>
+  <a href="/report" class="button">REPORTING &amp; HELP</a>
+</nav>
+<section class="report-banner">
+  <p>If you are a victim of cyber fraud, report immediately.</p>
+  <strong>1930</strong>
+  <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in</a>
+</section>
+{% endblock %}

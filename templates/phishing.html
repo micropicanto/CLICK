@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="module-header">
+  <p>STATION 1</p><h1>SPOT THE PHISH</h1>
+</section>
+<section class="quiz-shell" id="phishing-quiz" data-examples='{{ examples | tojson }}'>
+  <div class="scorebar"><span>QUESTION <b id="q-number">1</b>/<b id="q-total">{{ examples|length }}</b></span><span>SCORE <b id="score">0</b></span></div>
+  <article class="message-card">
+    <div><small>SENDER</small><strong id="message-sender"></strong></div>
+    <div><small>SUBJECT</small><strong id="message-subject"></strong></div>
+    <p id="message-body"></p>
+  </article>
+  <div class="choice-row">
+    <button class="button safe-choice" data-answer="safe">SAFE</button>
+    <button class="button danger-choice" data-answer="false">SUSPICIOUS</button>
+  </div>
+  <article class="feedback hidden" id="feedback" aria-live="polite">
+    <h2 id="feedback-title"></h2><h3>WHY IS THIS SUSPICIOUS?</h3><p id="feedback-explanation"></p><ul id="red-flags"></ul>
+    <button class="button primary" id="next-question">NEXT QUESTION</button>
+  </article>
+</section>
+<script src="{{ url_for('static', filename='js/phishing.js') }}" defer></script>
+{% endblock %}

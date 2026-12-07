@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="module-header">
+  <p>STATION 2</p><h1>QR CODE SECURITY</h1><p>Scanning a QR code does not automatically make it safe.</p>
+</section>
+<section class="qr-grid">
+  <article class="qr-card">
+    <h2>QR A — SAFE EXHIBITION</h2>
+    <img src="/generated/qr/{{ safe_qr }}" alt="QR code for safe local exhibition page">
+    <p class="destination">DESTINATION:<br><code>{{ safe_destination_url }}</code></p>
+  </article>
+  <article class="qr-card">
+    <h2>QR B — TRAINING DEMONSTRATION</h2>
+    <img src="/generated/qr/{{ training_qr }}" alt="QR code for training demonstration page">
+    <p class="destination">DESTINATION:<br><code>{{ training_destination_url }}</code></p>
+  </article>
+</section>
+<section class="panel information">
+  <h2>THE QR IMAGE DOES NOT SHOW THE FULL DESTINATION</h2>
+  <p>Do these two QR codes look different? They can look similar while leading somewhere different.</p>
+  <div class="flow"><b>QR CODE</b><span>↓</span><b>DESTINATION</b><span>↓</span><b>URL</b></div>
+</section>
+<section class="shop-demo" id="shop-demo">
+  <h2>MEA CANTEEN</h2><h3>SCAN TO PAY</h3>
+  <div class="counter">
+    <div class="qr-sticker" id="original-qr">LEGITIMATE QR</div>
+    <div class="fake-sticker hidden" id="fake-sticker">FRAUDULENT QR</div>
+  </div>
+  <button class="button danger-choice" id="replace-qr">SIMULATE QR STICKER REPLACEMENT</button>
+  <div class="feedback hidden" id="qr-feedback"><strong>TRAINING DEMONSTRATION</strong><p>Fraudsters may replace legitimate QR codes with fraudulent ones.</p></div>
+</section>
+<section class="golden-rule"><strong>QR + UPI PIN = PAYMENT</strong><p>A QR code and UPI PIN are not required to receive money.</p></section>
+<script src="{{ url_for('static', filename='js/qr.js') }}" defer></script>
+{% endblock %}
