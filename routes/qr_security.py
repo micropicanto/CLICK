@@ -1,47 +1,21 @@
-from pathlib import Path
-
+from io import BytesIO
 import qrcode
-from flask import Blueprint, render_template, send_file, request
-
+from flask import Blueprint, render_template, send_file, url_for, abort
 qr_bp = Blueprint("qr", __name__)
-
-
-def ensure_qr(path, destination):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    image = qrcode.make(destination)
-    image.save(path)
-    return path
-
-
-@qr_bp.route("/qr-security")
+@qr_bp.get("/qr-security")
 def qr_security():
-    base = Path(__file__).parent.parent / "generated" / "qr"
-    public_base = request.host_url.rstrip("/")
-    safe = ensure_qr(base / "safe-exhibition.png", public_base + "/qr-demo/safe")
-    training = ensure_qr(base / "training-qr.png", public_base + "/qr-demo/training")
-    return render_template("qr-security.html",
-                           safe_qr=safe.name,
-                           training_qr=training.name,
-                           safe_destination=safe.parent.joinpath(safe.name).name,
-                           safe_destination_url=public_base + "/qr-demo/safe",
-                           training_destination_url=public_base + "/qr-demo/training")
-
-
-@qr_bp.route("/qr-demo/safe")
+    return render_template("qr-security.html", safe_qr="safe-exhibition.png", training_qr="training-qr.png", safe_destination_url=url_for("qr.qr_safe", _external=True), training_destination_url=url_for("qr.qr_training", _external=True))
+@qr_bp.get("/qr-demo/safe")
 def qr_safe():
-    return render_template("base.html", title="MEA CLICK Exhibition Information",
-                           qr_demo="safe")
-
-
-@qr_bp.route("/qr-demo/training")
+    return render_template("base.html", title="MEA CLICK Exhibition Information", qr_demo="safe")
+@qr_bp.get("/qr-demo/training")
 def qr_training():
-    return render_template("base.html", title="Training QR",
-                           qr_demo="training")
-
-
-@qr_bp.route("/generated/qr/<path:filename>")
+    return render_template("base.html", title="Training QR", qr_demo="training")
+@qr_bp.get("/generated/qr/<filename>")
 def serve_qr(filename):
-    path = Path(__file__).parent.parent / "generated" / "qr" / filename
-    if not path.is_file():
-        return "QR code not found", 404
-    return send_file(path, mimetype="image/png")
+    endpoints = {"safe-exhibition.png":"qr.qr_safe", "training-qr.png":"qr.qr_training"}
+    if filename not in endpoints: abort(404)
+    image = BytesIO()
+    qrcode.make(url_for(endpoints[filename], _external=True)).save(image, format="PNG")
+    image.seek(0)
+    return send_file(image, mimetype="image/png", max_age=0)

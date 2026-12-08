@@ -37,11 +37,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!item.red_flags.length) flags.innerHTML = "<li>No strong suspicious red flag in this example.</li>";
         document.getElementById("score").textContent = score;
         feedback.classList.remove("hidden");
+        document.getElementById("next-question").textContent = index === examples.length - 1 ? "RESTART QUIZ" : "NEXT QUESTION";
         document.querySelectorAll("[data-answer]").forEach((choice) => choice.disabled = true);
       });
     });
     document.getElementById("next-question").addEventListener("click", () => {
-      index = (index + 1) % examples.length;
+      if (index === examples.length - 1) { index = 0; score = 0; } else { index += 1; }
       render();
     });
     render();
@@ -49,9 +50,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const form = document.getElementById("training-login-form");
   if (form) {
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("click", (event) => {
       event.preventDefault();
-      form.reset();
+
       document.getElementById("training-warning").classList.remove("hidden");
     });
   }

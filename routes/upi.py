@@ -14,6 +14,4 @@ def load_examples():
 
 @upi_bp.route("/upi")
 def upi():
-    from tools.generate_payment_images import generate_payment_screenshots
-    generate_payment_screenshots()
     return render_template("upi.html", examples=load_examples())

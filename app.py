@@ -13,6 +13,9 @@ from routes.materials import materials_bp
 def create_app():
     app = Flask(__name__)
     app.config["SECRET_KEY"] = SECRET_KEY
+    if os.environ.get("RENDER"):
+        from werkzeug.middleware.proxy_fix import ProxyFix
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1)
 
     app.register_blueprint(main_bp)
     app.register_blueprint(phishing_bp)

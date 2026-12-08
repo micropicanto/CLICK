@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const approve = document.getElementById("approve-request");
   if (approve) {
-    approve.addEventListener("click", () => document.getElementById("payment-result").classList.remove("hidden"));
+    approve.addEventListener("click", () => { const result = document.getElementById("payment-result"); result.innerHTML = "<strong>TRAINING SIMULATION</strong><p>Approving a payment request can authorize money to leave your account.</p>"; result.classList.remove("hidden"); });
   }
   const decline = document.getElementById("decline-request");
   if (decline) {
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const result = document.getElementById("screenshot-result");
       if (!correct) {
         result.innerHTML = "<strong>INCORRECT</strong><p>Never release goods based only on a screenshot. Verify the payment in your own account.</p><h3>SCREENSHOT ≠ PAYMENT</h3>";
-      } else if (!result.innerHTML) {
+      } else {
         result.innerHTML = "<strong>CORRECT</strong><p>Verify the transaction in your own bank/UPI application before releasing the product.</p><h3>SCREENSHOT ≠ PAYMENT</h3>";
       }
       result.classList.remove("hidden");

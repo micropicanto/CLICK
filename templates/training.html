@@ -3,11 +3,7 @@
 {% if phishing_training %}
 <section class="training-login">
   <h1>Demo Secure Account</h1><p class="warning">Suspicious login demonstration</p>
-  <form id="training-login-form">
-    <label>Username<input type="text" name="username" autocomplete="off"></label>
-    <label>Password<input type="password" name="password" autocomplete="new-password"></label>
-    <button class="button primary" type="submit">LOGIN</button>
-  </form>
+  <p>Example only: never enter real credentials.</p><button class="button primary" id="training-login-form" type="button">REVEAL WARNING SIGNS</button>
   <div class="feedback hidden" id="training-warning"><strong>TRAINING DEMONSTRATION</strong><p>You have just seen why you should never enter real credentials into an unexpected link.</p><ul><li>Suspicious domain</li><li>Unexpected login</li><li>Urgency</li><li>Request for credentials</li></ul></div>
 </section>
 <script src="{{ url_for('static', filename='js/phishing.js') }}" defer></script>
@@ -18,6 +14,6 @@
   <article><h2>QR SECURITY</h2><p><strong>30-second explanation</strong><br>Check the destination before trusting the QR code.</p><p><strong>Demo procedure:</strong> Scan the training QR and show the destination.</p><p><strong>Golden rule:</strong> Check where it leads before continuing.</p></article>
   <article><h2>UPI + FAKE PAYMENT</h2><p><strong>30-second explanation</strong><br>Payment requests and screenshots can be misleading.</p><p><strong>Demo procedure:</strong> Show one request or screenshot.</p><p><strong>Golden rule:</strong> Verify in your own account.</p></article>
 </section>
-<section class="timer-panel"><div id="timer">00:60</div><button class="button primary" id="start-practice">START PRACTICE</button><div id="time-result" class="hidden"><h2>TIME COMPLETE</h2><button class="rating">CLARITY</button><button class="rating">ACCURACY</button><button class="rating">DEMO EXPLANATION</button><button class="rating">GOLDEN RULE</button></div></section>
+
 {% endif %}
 {% endblock %}

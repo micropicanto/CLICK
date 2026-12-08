@@ -4,21 +4,16 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const timer = document.getElementById("timer");
-const startPractice = document.getElementById("start-practice");
-if (timer && startPractice) {
-  startPractice.addEventListener("click", () => {
-    let seconds = 60;
-    timer.textContent = "01:00";
-    startPractice.disabled = true;
-    const interval = window.setInterval(() => {
-      seconds -= 1;
-      timer.textContent = "00:" + String(seconds).padStart(2, "0");
-      if (seconds <= 0) {
-        window.clearInterval(interval);
-        document.getElementById("time-result").classList.remove("hidden");
-        timer.textContent = "00:00";
-      }
-    }, 1000);
+const fullscreenToggle = document.getElementById('fullscreen-toggle');
+if (fullscreenToggle) {
+  if (!document.fullscreenEnabled) fullscreenToggle.hidden = true;
+  fullscreenToggle.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch (error) { console.warn('Fullscreen unavailable', error); }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    fullscreenToggle.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen';
   });
 }

@@ -22,7 +22,7 @@ The hosted version generates QR codes that point back to the deployed site.
 - Interactive phishing detection and training
 - Safe QR security demonstrations
 - UPI PIN and fake-payment training
-- Junior volunteer scripts and timer
+- Junior volunteer scripts
 - Cybercrime reporting guidance
 - Automatic QR, poster, card and PDF generation
 - Exhibition-safe simulations that collect no real credentials or payment data
@@ -88,7 +88,7 @@ Generated PDFs are stored in `generated/pdf`, posters in `generated/posters`, pa
 | `/qr-demo/safe` | Safe QR demonstration |
 | `/qr-demo/training` | Training QR page |
 | `/upi` | UPI PIN and fake-payment training |
-| `/training` | Volunteer timer and scripts |
+| `/training` | Volunteer scripts |
 | `/report` | Reporting and help |
 | `/materials` | Generate exhibition materials |
 
@@ -110,3 +110,8 @@ The app does not transmit or store credentials, OTPs, PINs or banking data and d
 - If a QR or PDF is missing, open `/materials` and generate all materials.
 - If port 5000 is busy, stop the existing process or change `PORT` before starting `app.py`.
 - Render should be set to run `gunicorn app:app`; do not use Flask's debug server for hosted deployment.
+
+## Updated resources and verification
+The Resources page now downloads bundled print materials directly. Download All creates a ZIP with current-site QR codes in memory; it does not regenerate posters or PDFs on public requests. Volunteer scripts and reporting guidance remain accessible as web pages. On local loopback, QR codes work only on the hosting device; use the public HTTPS deployment for visitor phones.
+
+Run `python -m pytest -q` after installing requirements and pytest. Manually test each quiz answer and restart, QR reset, UPI approve/decline in both orders, all tabs, screenshot choices, fullscreen and every resource download. Runtime and browser tests were not executed in the editing environment because Flask could not be installed.

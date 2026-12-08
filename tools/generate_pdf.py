@@ -2,7 +2,7 @@ from pathlib import Path
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether
 from reportlab.lib.units import mm
 
 
@@ -35,8 +35,14 @@ def generate_manual():
         ("14. Frequently asked visitor questions", "No, you cannot receive money by sharing a UPI PIN. Every QR code should be checked. Screenshots are not proof."),
         ("15. Exhibition setup checklist", "Test routes, QR codes, PDFs, images, projector layout and mobile layout before opening."),
     ]
+    from reportlab.lib.styles import ParagraphStyle
+    heading = ParagraphStyle('CompactHeading', fontName='Helvetica-Bold', fontSize=11, leading=13, textColor=colors.HexColor('#123f79'), spaceBefore=7)
+    body = ParagraphStyle('CompactBody', fontName='Helvetica', fontSize=10, leading=13, spaceAfter=3)
+    story = [Paragraph('CLICK | Exhibition quick guide', styles['Title']), Paragraph('MEA Engineering College • Cyber Fraud Detection &amp; Prevention', body)]
     for title, text in sections:
-        story.extend([PageBreak(), Paragraph(title, styles["Heading2"]), Spacer(1, 4 * mm), Paragraph(text, styles["BodyText"])])
-    doc = SimpleDocTemplate(str(path), pagesize=A4, rightMargin=18 * mm, leftMargin=18 * mm)
+        story.extend([Paragraph(title, heading), Paragraph(text, body)])
+    doc = SimpleDocTemplate(str(path), pagesize=A4, rightMargin=16*mm, leftMargin=16*mm, topMargin=12*mm, bottomMargin=12*mm)
     doc.build(story)
     return str(path)
+
+if __name__ == '__main__': generate_manual()
