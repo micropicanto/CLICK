@@ -3,6 +3,7 @@ import os
 from flask import Flask, render_template
 
 from config import SECRET_KEY
+from routes.exhibit import exhibit_bp
 from routes.main import main_bp
 from routes.phishing import phishing_bp
 from routes.qr_security import qr_bp
@@ -17,6 +18,7 @@ def create_app():
         from werkzeug.middleware.proxy_fix import ProxyFix
         app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1)
 
+    app.register_blueprint(exhibit_bp)
     app.register_blueprint(main_bp)
     app.register_blueprint(phishing_bp)
     app.register_blueprint(qr_bp)

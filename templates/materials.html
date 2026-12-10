@@ -6,7 +6,7 @@
 {% for file in files if not file.startswith('qr/') %}
 <article><h2>{{ file.split('/')[0]|upper }}</h2><p>{{ file.split('/')[-1] }}</p><a class="button" href="{{ url_for('materials.download_material', filename=file) }}">DOWNLOAD</a></article>
 {% endfor %}
-<article><h2>QR CODES</h2><p>Current website QR codes are included in the ZIP.</p><a class="button" href="{{ url_for('qr.qr_security') }}">VIEW QR CODES</a></article>
+<article><h2>QR CODES</h2><p>Current website QR codes are included in the ZIP.</p><a class="button" href="{{ url_for('qr.qr_security_original') }}">VIEW QR CODES</a></article>
 <article><h2>VOLUNTEER SCRIPTS</h2><a class="button" href="{{ url_for('main.training') }}">OPEN TRAINING</a></article>
 <article><h2>REPORTING GUIDE</h2><a class="button" href="{{ url_for('main.report') }}">OPEN GUIDE</a></article>
 </section>

@@ -1,117 +1,56 @@
-# CLICK Cyber Fraud Detection & Prevention Exhibition
+# CLICK · Cyber Fraud Exhibition
 
-An educational cyber-fraud awareness exhibition for MEA Engineering College covering phishing, QR-code safety, UPI fraud, fake-payment messages and cybercrime reporting.
+MEA Engineering College · CLICK District Conclave 2026
 
-## Live website
+## Replace the original project
 
-The latest version is hosted on Render:
+Extract the new ZIP into a temporary folder. Inside the extracted CLICK-main folder you will see index.html, app.py, assets, routes, generated and the slideshow together. Copy the **contents of this folder** into the root of your existing exhibition repository and allow matching files to be replaced. Keep your existing .git directory. Avoid putting a second CLICK-main folder inside the repository. The original downloaded ZIP is unchanged.
 
-**https://click-j5xn.onrender.com**
+## Open the exhibition
 
-The hosted version generates QR codes that point back to the deployed site.
+For the simplest offline setup, double-click **index.html**, choose **Fullscreen**, then **Start the three-station tour**. No server, installation, phone, camera or payment app is required. Use a recent desktop browser. Use Tab, Shift+Tab, Enter or Space to operate controls. Smaller displays scroll vertically. The footer retains the college name.
 
-## Latest updates
+| Station | What the audience sees | What to ask |
+| --- | --- | --- |
+| Phishing detection | Instagram, Facebook and email learning scenarios with fictional services. Use a keyboard to practise the fixed words demo and password or choose Fill demo details. | “Which site would get your password?” Reveal the numbered warning signs and the safe next step. |
+| QR code fraud | First preview the ₹80 canteen code. Swap the sticker and preview again. The payee changes from MEA Canteen to North Desk. A second example changes the address on an event poster. | “Why did the payee change when the amount stayed the same?” Confirm unexpected details with the cashier or organizer. |
+| UPI and fake payments | Compare a buyer’s ₹1,250 receipt with the seller’s own activity. Try a refund collect request or a buyer asking for a PIN. | “What evidence on your own device would confirm the credit?” Let visitors choose both outcomes. |
 
-- Added `CLICK_Exhibition_Slideshow_Final.pptx`, the final exhibition presentation.
-- Added presentation-ready QR images for the live website and safe/training demonstration pages.
-- Added live-site QR support for the hosted Render deployment.
-- Updated the exhibition setup with hosted and local access paths.
+Each station has a presenter cue, repeatable examples and a next-station button. Finish the tour to show the three takeaways and restart for the next group. The Presenter page links the attack lifecycle, prevention and reporting guides. The original ten-message quiz is available from Stations. Materials includes 26 original downloads across slides, posters, cards and handouts.
 
-## Features
+## Keep using Flask or Render
 
-- Interactive phishing detection and training
-- Safe QR security demonstrations
-- UPI PIN and fake-payment training
-- Junior volunteer scripts
-- Cybercrime reporting guidance
-- Automatic QR, poster, card and PDF generation
-- Exhibition-safe simulations that collect no real credentials or payment data
+The original Flask app and its supporting files are included. The home page and the existing /phishing, /qr-security and /upi addresses now serve the integrated exhibition. The original quiz, QR phone-scan page and UPI gallery remain at /phishing/quiz, /qr-security/scan and /upi/gallery. Original /materials, /training, /report and /qr-demo pages remain available. Materials in the Flask edition includes a full ZIP download and printable QR codes pointing to the current host.
 
-## Technology
-
-Python 3.11+, Flask, Gunicorn, SQLite, HTML5, CSS3, vanilla JavaScript, ReportLab, Pillow and qrcode.
-
-## Public Render deployment
-
-Render uses the repository's `Procfile`:
-
-```text
-web: gunicorn app:app
-```
-
-Recommended Render settings:
-
-- **Runtime:** Python
-- **Build command:** `pip install -r requirements.txt`
-- **Start command:** `gunicorn app:app`
-- **Environment variable:** `CLICK_SECRET_KEY=<a strong private secret>`
-
-Render provides the required `PORT` environment variable automatically. The application also supports SQLite with the local `data/click.db` database.
-
-## Local Windows installation
+To run locally from PowerShell in the project root:
 
 ```powershell
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-python app.py
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
 ```
 
-Open **http://127.0.0.1:5000** locally.
+Visit http://127.0.0.1:5000. For Render, use the existing Python service, install with `pip install -r requirements.txt` and start with `gunicorn app:app`. Keep the existing secret in the host settings. Do not commit secrets or virtual environments. No public site is updated by extracting these files.
 
-## Running with Gunicorn
+## Static hosting
 
-```powershell
-gunicorn app:app
-```
+Vercel can serve the offline edition. Import the repository, choose the root containing vercel.json and select the Other framework preset. The configuration runs `node tools/build-static.cjs` and serves `dist`. This copies only the exhibition assets and downloads. It does not deploy the Python app. The three stations, challenges and individual downloads work without Flask. Server-generated print ZIPs and current-host QR endpoints are Flask features.
 
-## Generate exhibition materials
+The archived PowerPoint contains links from the original deployment. Check these before projecting the slides at a different venue or host. For phone-free presentations use the guided tour, whose QR images encode plain educational text.
 
-Open `/materials` on the live or local site and select **GENERATE ALL MATERIALS**, or run:
+## Safety and teaching notes
 
-```powershell
-python -c "from tools.generate_all import generate_all; print('\n'.join(generate_all()))"
-```
+No simulated action opens a suspicious link, requests a camera, performs a transaction, or submits data. The guided username and password controls only display prefixes of fixed demo words and a mask. There is no free-form typing, paste, PIN or OTP field. Scenario choices and scores are held only in page memory. The frontend has no analytics, browser storage or external runtime dependencies. Opening the reporting portal is a deliberate external navigation. Hosting platforms may keep their own access logs.
 
-## Print materials
+The QR preview illustrates what to inspect before continuing. An automatically decoded text label is not bank verification. In a real UPI payment app, read the beneficiary and amount on the confirmation screen and independently confirm an unexpected name. [NPCI fraud awareness](https://www.npci.org.in/fraud-awareness) and [NPCI beneficiary-name guidance](https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf) support the QR and UPI lessons. [India’s official cybercrime portal](https://cybercrime.gov.in/) provides incident reporting.
 
-Generated PDFs are stored in `generated/pdf`, posters in `generated/posters`, payment cards in `generated/cards`, and QR images in `generated/qr`. The final slideshow is available at `CLICK_Exhibition_Slideshow_Final.pptx`.
+## Verified before packaging
 
-## Website pages
+- All nine original Flask tests passed on a scratch copy, including original routes, generators, material downloads and invalid paths. The archived print materials were preserved.
+- Playwright in Chrome 158 tested the guided tour at 320×568, 390×844, 1366×768, 1920×1080 and 3840×2160. The tests checked both new QR examples, all three UPI examples, safe and risky choices, reveals, resets, station transitions and all three fictional phishing screens. No horizontal page overflow was observed.
+- Checked guided keyboard input, password masking, blocked sign-in, numbered clues, fullscreen navigation, ten quiz answers, score and replay. All 26 resource links returned their files from Flask.
+- Completed the tour directly from index.html with networking disabled. Browser checks reported no unexpected requests or console errors.
+- Decoded all four new QR PNGs and verified that they contain educational plain text. They do not encode payment instructions or a live URL.
+- Ran the static build and checked the configured Vercel properties against the published schema. No public deployment, physical TV or physical phone camera was tested.
 
-| Page | Purpose |
-| --- | --- |
-| `/` | Exhibition home |
-| `/phishing` | Phishing detection examples |
-| `/phishing-training` | Phishing training |
-| `/qr-security` | QR safety station |
-| `/qr-demo/safe` | Safe QR demonstration |
-| `/qr-demo/training` | Training QR page |
-| `/upi` | UPI PIN and fake-payment training |
-| `/training` | Volunteer scripts |
-| `/report` | Reporting and help |
-| `/materials` | Generate exhibition materials |
-
-## Exhibition setup
-
-1. Open the [live Render site](https://click-j5xn.onrender.com) or start the app locally.
-2. Generate and test all materials before the event.
-3. Put the browser in full-screen or kiosk view.
-4. Use fictional examples only; do not enter real OTPs or PINs.
-5. Show the official reporting guidance for real incidents.
-
-## Safety
-
-The app does not transmit or store credentials, OTPs, PINs or banking data and does not perform transactions. It is for educational simulation and awareness only.
-
-## Troubleshooting
-
-- If a module is missing, activate the virtual environment and run `pip install -r requirements.txt`.
-- If a QR or PDF is missing, open `/materials` and generate all materials.
-- If port 5000 is busy, stop the existing process or change `PORT` before starting `app.py`.
-- Render should be set to run `gunicorn app:app`; do not use Flask's debug server for hosted deployment.
-
-## Updated resources and verification
-The Resources page now downloads bundled print materials directly. Download All creates a ZIP with current-site QR codes in memory; it does not regenerate posters or PDFs on public requests. Volunteer scripts and reporting guidance remain accessible as web pages. On local loopback, QR codes work only on the hosting device; use the public HTTPS deployment for visitor phones.
-
-Run `python -m pytest -q` after installing requirements and pytest. Manually test each quiz answer and restart, QR reset, UPI approve/decline in both orders, all tabs, screenshot choices, fullscreen and every resource download. Runtime and browser tests were not executed in the editing environment because Flask could not be installed.
+README-original.md is the archived project documentation. Use this README for the integrated edition.

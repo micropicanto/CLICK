@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from routes.exhibit import exhibition
 from flask import Blueprint, render_template
 
 phishing_bp = Blueprint("phishing", __name__)
@@ -14,6 +15,10 @@ def load_examples():
 
 @phishing_bp.route("/phishing")
 def phishing():
+    return exhibition("instagram")
+
+@phishing_bp.get("/phishing/quiz")
+def phishing_original():
     return render_template("phishing.html", examples=load_examples())
 
 

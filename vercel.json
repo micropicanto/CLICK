@@ -1,0 +1,61 @@
+{
+  "framework": null,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ],
+  "buildCommand": "node tools/build-static.cjs",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/phishing",
+      "destination": "/#instagram",
+      "permanent": false
+    },
+    {
+      "source": "/phishing-training",
+      "destination": "/#instagram",
+      "permanent": false
+    },
+    {
+      "source": "/qr-security",
+      "destination": "/#qr",
+      "permanent": false
+    },
+    {
+      "source": "/upi",
+      "destination": "/#upi",
+      "permanent": false
+    },
+    {
+      "source": "/training",
+      "destination": "/#guide",
+      "permanent": false
+    },
+    {
+      "source": "/materials",
+      "destination": "/#resources",
+      "permanent": false
+    },
+    {
+      "source": "/report",
+      "destination": "/#report",
+      "permanent": false
+    }
+  ]
+}

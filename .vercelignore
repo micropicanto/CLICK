@@ -1,0 +1,12 @@
+app.py
+config.py
+requirements.txt
+Procfile
+routes/
+database/
+templates/
+static/
+tests/
+__pycache__/
+generated/presentation/
+generated/qr/
